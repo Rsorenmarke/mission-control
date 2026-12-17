@@ -952,3 +952,24 @@ Outputs may contain hallucinations or factual errors.
 Do not treat results as authoritative advice.
 ## License
 [![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+
+## Database Schema
+
+```mermaid
+erdDiagram
+  Item ||--o{ Tag : has
+  Item ||--o{ ItemHistory : records
+  Tag ||--o{ Item : tagged
+  ItemHistory }o--|| Item : of
+```
+
+### Tables
+| Table | Columns | Purpose |
+|-------|---------|---------|
+| `items` | id, name, status, created_at | Main entities |
+| `tags` | id, name, color | Labels/metadata |
+| `items_tags` | item_id, tag_id | Many-to-many join |
+
+### Flyway migrations
+All schema changes via Flyway — files in `src/main/resources/db/migration/`
